@@ -32,6 +32,41 @@ class PraisonAI_Diagram_Assets {
 		add_action( 'enqueue_block_editor_assets', array( __CLASS__, 'enqueue_editor_engine' ) );
 		add_action( 'enqueue_block_assets', array( __CLASS__, 'enqueue_editor_iframe_engine' ) );
 		add_filter( 'no_texturize_tags', array( __CLASS__, 'exclude_from_texturize' ) );
+		add_filter( 'render_block_merpress/mermaidjs', array( __CLASS__, 'preserve_merpress_source' ), 10, 2 );
+	}
+
+	/**
+	 * Preserve raw Mermaid source inside MerPress blocks before Mermaid.js replaces <pre class="mermaid"> with an SVG.
+	 *
+	 * @param string               $block_content Rendered block HTML.
+	 * @param array<string, mixed> $block         Parsed block array.
+	 * @return string
+	 */
+	public static function preserve_merpress_source( $block_content, $block = array() ) {
+		if ( is_admin() || ! (bool) PraisonAI_Diagram_Settings::get( 'auto_upgrade' ) ) {
+			return $block_content;
+		}
+		if ( false !== strpos( $block_content, 'praisonai-diagram-src' ) ) {
+			return $block_content;
+		}
+		if ( ! preg_match( '#<pre\b[^>]*class="[^"]*\bmermaid\b[^"]*"[^>]*>(.*?)</pre>#is', $block_content, $matches ) ) {
+			return $block_content;
+		}
+
+		$raw_source = html_entity_decode( (string) $matches[1], ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		$raw_source = trim( $raw_source );
+		if ( '' === $raw_source ) {
+			return $block_content;
+		}
+
+		self::enqueue_frontend();
+
+		$hidden = '<pre class="praisonai-diagram-src" hidden>' . esc_html( $raw_source ) . '</pre>';
+		$pos    = strrpos( $block_content, '</div>' );
+		if ( false !== $pos ) {
+			return substr_replace( $block_content, $hidden . '</div>', $pos, 6 );
+		}
+		return $block_content . $hidden;
 	}
 
 	/**
@@ -176,6 +211,9 @@ class PraisonAI_Diagram_Assets {
 						'language-diagram',
 						'language-visual',
 						'language-praisonai-visual',
+						'wp-block-merpress-mermaidjs',
+						'merpress/mermaidjs',
+						'class="mermaid"',
 						'```mermaid',
 						'```diagram',
 						'```visual',

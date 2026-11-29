@@ -111,6 +111,71 @@
 		});
 	}
 
+	function upgradeMerPressBlocks(api, mode) {
+		if (!cfg.autoUpgrade) {
+			return;
+		}
+		document.querySelectorAll('.wp-block-merpress-mermaidjs').forEach(function (block) {
+			if (block.dataset.aidiagramInit === '1') {
+				return;
+			}
+			block.dataset.aidiagramInit = '1';
+
+			var srcEl = block.querySelector('.praisonai-diagram-src');
+			var merPre = block.querySelector('pre.mermaid');
+			var source = '';
+			if (srcEl) {
+				source = String(srcEl.textContent || '').trim();
+			} else if (merPre && !merPre.querySelector('svg')) {
+				source = String(merPre.textContent || '').trim();
+			}
+			if (!source) {
+				return;
+			}
+
+			var parsed = api.parseVisualSpec(source);
+			if (!parsed || !parsed.ok) {
+				// Fail closed: let MerPress / Mermaid.js render unsupported diagrams untouched.
+				return;
+			}
+
+			var el = createDiagramElement(source, mode);
+			var wrap = document.createElement('div');
+			wrap.className = 'praisonai-diagram-wrap';
+			wrap.appendChild(el);
+
+			if (merPre) {
+				var toggleBar = document.createElement('div');
+				toggleBar.className = 'praisonai-diagram-mode';
+				var btn = document.createElement('button');
+				btn.type = 'button';
+				btn.className = 'praisonai-diagram-toggle';
+				btn.textContent = 'Classic Mermaid';
+				btn.setAttribute('aria-label', 'Switch to classic Mermaid diagram');
+				btn.addEventListener('click', function () {
+					var showingClassic = block.classList.toggle('is-classic');
+					btn.textContent = showingClassic ? 'Interactive View' : 'Classic Mermaid';
+					btn.setAttribute(
+						'aria-label',
+						showingClassic ? 'Switch to interactive PraisonAI Diagram' : 'Switch to classic Mermaid diagram'
+					);
+					if (showingClassic && window.mermaid && typeof window.mermaid.run === 'function' && !merPre.querySelector('svg')) {
+						try {
+							window.mermaid.run({ nodes: [merPre] });
+						} catch (e) {
+							// Ignore Mermaid re-run errors if already processed.
+						}
+					}
+				});
+				toggleBar.appendChild(btn);
+				wrap.appendChild(toggleBar);
+			}
+
+			block.classList.add('is-aidiagram');
+			block.appendChild(wrap);
+		});
+	}
+
 	function upgradeCodeBlocks(api, mode) {
 		if (!cfg.autoUpgrade) {
 			return;
@@ -179,6 +244,7 @@
 		hydrateRenderedWrappers(mode);
 		if (api && typeof api.parseVisualSpec === 'function') {
 			upgradeGitDiagrams(api, mode);
+			upgradeMerPressBlocks(api, mode);
 			upgradeCodeBlocks(api, mode);
 		}
 		syncThemeAll();

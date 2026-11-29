@@ -33,6 +33,7 @@ function wp_enqueue_style( string $handle ): void {}
 function wp_enqueue_script( string $handle ): void { $GLOBALS['praisonai_test_enqueued'] = true; }
 function wp_add_inline_script( string $handle, string $data, string $pos = 'after' ): void {}
 function wp_json_encode( $data ) { return json_encode( $data ); }
+function is_admin(): bool { return false; }
 function shortcode_atts( array $pairs, array $atts, string $shortcode = '' ): array {
 	$out = array();
 	foreach ( $pairs as $name => $default ) {
@@ -120,5 +121,13 @@ assert_true( false === strpos( $blk_html, 'data-theme-lock' ), 'Auto theme does 
 // 6. Shortcode excludes praisonai_diagram and aidiagram from wptexturize.
 $tags = PraisonAI_Diagram_Shortcode::exclude_from_texturize( array() );
 assert_true( in_array( 'praisonai_diagram', $tags, true ) && in_array( 'aidiagram', $tags, true ), 'Shortcodes excluded from wptexturize' );
+
+// 7. MerPress block filter preserves raw Mermaid source in hidden pre before Mermaid.js runs.
+$mer_in  = '<div class="wp-block-merpress-mermaidjs"><pre class="mermaid">graph TD' . "\n" . '  A[One] --&gt; B[Two]</pre></div>';
+$mer_out = PraisonAI_Diagram_Assets::preserve_merpress_source( $mer_in, array() );
+assert_true( false !== strpos( $mer_out, '<pre class="praisonai-diagram-src" hidden>' ), 'MerPress filter injects hidden source pre' );
+assert_true( false !== strpos( $mer_out, 'A[One] --&gt; B[Two]' ), 'MerPress filter preserves escaped Mermaid source' );
+// Idempotent second call
+assert_true( $mer_out === PraisonAI_Diagram_Assets::preserve_merpress_source( $mer_out, array() ), 'MerPress filter is idempotent' );
 
 echo "PHP unit tests passed ({$passed} assertions)\n";

@@ -45,6 +45,20 @@ figure.praison-git-diagram.is-aidiagram.is-classic .praisonai-diagram-wrap > pra
 	display: none;
 }
 
+/* Progressive upgrade for MerPress blocks (wp-block-merpress-mermaidjs) */
+.wp-block-merpress-mermaidjs.is-aidiagram {
+	max-width: 100%;
+	margin: 1.5rem 0;
+}
+
+.wp-block-merpress-mermaidjs.is-aidiagram:not(.is-classic) > pre.mermaid {
+	display: none !important;
+}
+
+.wp-block-merpress-mermaidjs.is-aidiagram.is-classic .praisonai-diagram-wrap > praisonai-diagram {
+	display: none !important;
+}
+
 .praisonai-diagram-mode {
 	display: flex;
 	justify-content: flex-end;

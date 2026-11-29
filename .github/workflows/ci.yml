@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+
+      - name: PHP Syntax Check
+        run: find . -maxdepth 3 -name '*.php' -not -path './node_modules/*' -exec php -l {} +
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install and build block
+        run: |
+          npm ci
+          npm run build:block
+          node --check assets/js/aidiagram.min.js
+          node --check assets/js/wp-diagram.js

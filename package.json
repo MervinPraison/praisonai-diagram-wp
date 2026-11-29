@@ -1,0 +1,16 @@
+{
+  "name": "praisonai-diagram-wp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PraisonAI Diagram WordPress plugin build scripts",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "build:block": "wp-scripts build --webpack-src-dir=blocks/diagram/src --output-path=blocks/diagram/build",
+    "build:engine": "node scripts/build-engine.mjs",
+    "build": "npm run build:engine && npm run build:block"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "^30.0.0",
+    "esbuild": "^0.25.0"
+  }
+}

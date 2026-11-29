@@ -1,0 +1,48 @@
+name: Deploy to WordPress.org
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (do not commit to SVN)'
+        required: false
+        default: false
+        type: boolean
+  push:
+    tags:
+      - 'v*.*.*'
+
+jobs:
+  deploy:
+    name: Deploy to WordPress.org SVN
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get version from plugin file
+        id: version
+        run: |
+          VERSION=$(grep -m1 "Version:" praisonai-diagram.php | sed 's/.*Version:[[:space:]]*//' | tr -d '[:space:]')
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Sync version to readme.txt
+        run: sed -i "s/^Stable tag:.*/Stable tag: ${{ steps.version.outputs.version }}/" readme.txt
+
+      - name: Deploy to WordPress.org
+        if: ${{ !inputs.dry_run }}
+        id: deploy
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        with:
+          generate-zip: true
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: praisonai-diagram
+          VERSION: ${{ steps.version.outputs.version }}
+
+      - name: Upload plugin ZIP artifact
+        if: ${{ !inputs.dry_run }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: praisonai-diagram-${{ steps.version.outputs.version }}
+          path: ${{ steps.deploy.outputs.zip-path }}

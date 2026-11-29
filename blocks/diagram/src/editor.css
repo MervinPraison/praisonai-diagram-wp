@@ -1,0 +1,50 @@
+.praisonai-diagram-editor {
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	padding: 12px;
+	background: #fff;
+}
+
+.praisonai-diagram-editor__grid {
+	display: grid;
+	gap: 12px;
+}
+
+.praisonai-diagram-editor__grid.is-split {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.praisonai-diagram-editor__label {
+	display: block;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: #50575e;
+	margin-bottom: 6px;
+}
+
+.praisonai-diagram-editor__textarea {
+	width: 100%;
+	box-sizing: border-box;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	font-size: 13px;
+	line-height: 1.5;
+	padding: 10px 12px;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	background: #f6f7f7;
+	color: #1d2327;
+	resize: vertical;
+}
+
+.praisonai-diagram-editor__textarea:focus {
+	background: #fff;
+	border-color: #2271b1;
+	outline: none;
+	box-shadow: 0 0 0 1px #2271b1;
+}
+
+.praisonai-diagram-editor__canvas {
+	min-height: 80px;
+}

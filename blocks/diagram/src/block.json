@@ -1,0 +1,41 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "praisonai/diagram",
+	"version": "1.0.0",
+	"title": "PraisonAI Diagram",
+	"category": "media",
+	"icon": "networking",
+	"description": "Interactive, animated Mermaid and YAML diagrams with Play/Step walkthroughs, zoom, inspect, and SVG/PNG export.",
+	"keywords": [ "mermaid", "diagram", "flowchart", "sequence", "architecture", "yaml" ],
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"attributes": {
+		"source": {
+			"type": "string",
+			"default": "flowchart LR\n  A[Author] --> B[WordPress]\n  B --> C[Interactive Diagram]"
+		},
+		"theme": {
+			"type": "string",
+			"default": ""
+		},
+		"accent": {
+			"type": "string",
+			"default": ""
+		},
+		"frame": {
+			"type": "string",
+			"default": ""
+		},
+		"attribution": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"textdomain": "praisonai-diagram",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css"
+}

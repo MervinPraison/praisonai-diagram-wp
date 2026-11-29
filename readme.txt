@@ -5,7 +5,7 @@ Tags: mermaid, diagram, flowchart, sequence-diagram, block
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.6
+Stable tag: 1.1.7
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -69,6 +69,9 @@ Yes. Return `true` from the `praisonai_diagram_should_enqueue` filter to load as
 3. Settings page for default theme, accent, frame style, and code-block auto-upgrade.
 
 == Changelog ==
+
+= 1.1.7 =
+* Upgraded bundled PraisonAI Diagram runtime to v0.2.5: routes forward blocked TB skip-edges (e.g. Smart Strategy Flow decision branches) along clean nested zero-crossing outer lanes and expands subgraph box width to fit uppercase header titles without overflow.
 
 = 1.1.6 =
 * Upgraded bundled PraisonAI Diagram runtime to v0.2.4: fixes ER diagram crow's-foot cardinality & spacing, HTML & Mermaid #-entity decoding, <br/> & inline HTML cleanup on edge/sequence/subgraph labels, Markdown strings & FontAwesome prefixes, YAML frontmatter, v11 syntax parity (architecture-beta, requirementDiagram, venn-beta, stateDiagram-v2, ZenUML, mindmap), and wide flat LR canvas width clipping.

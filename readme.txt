@@ -5,25 +5,25 @@ Tags: mermaid, diagram, flowchart, sequence-diagram, block
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Interactive, self-hosted animated diagrams for WordPress. Turn Mermaid flowcharts, sequence diagrams, and YAML specs into interactive walkthroughs.
+Interactive, self-hosted animated diagrams for WordPress. Turn all 24 Mermaid diagram types and YAML specs into interactive walkthroughs.
 
 == Description ==
 
 **PraisonAI Diagram** brings lightweight, zero-CDN, interactive animated diagrams directly to WordPress.
 
-Write standard **Mermaid** (`flowchart`, `graph`, `sequenceDiagram`) or structured **YAML** diagram specs and give readers interactive Play/Step walkthroughs, zoom controls, click-to-inspect node details, SVG/PNG export, and automatic light/dark theme syncing.
+Write any of the **24 standard Mermaid diagram types** (`flowchart`, `sequenceDiagram`, `classDiagram`, `stateDiagram-v2`, `erDiagram`, `gantt`, `pie`, `xychart-beta`, `quadrantChart`, `mindmap`, `timeline`, `gitGraph`, `journey`, `kanban`, `packet-beta`, `radar-beta`, `treemap-beta`, `sankey-beta`, `venn-beta`, `block-beta`, `architecture-beta`, `C4Context`, `requirementDiagram`, `zenuml`) or structured **YAML** diagram specs and give readers interactive Play/Step walkthroughs, zoom controls, click-to-inspect node details, SVG/PNG export, and automatic light/dark theme syncing.
 
 = Key Features =
 
-* **100% Self-Hosted & Lightweight (~80 KB):** Zero external CDN requests, zero third-party tracking, and full offline reliability.
+* **100% Self-Hosted & Lightweight (~45 KB gzipped):** Zero external CDN requests, zero third-party tracking, and full offline reliability.
 * **Native Gutenberg Block (`PraisonAI Diagram`):** Live split/preview editing right inside the Block Editor with starter templates and InspectorControls.
 * **Shortcode Support:** Use `[praisonai_diagram]` (or `[aidiagram]`) anywhere shortcodes are supported, with automatic protection against WordPress smart-quote and arrow mangling.
-* **Automatic Code-Block Upgrade:** Optionally upgrade `<pre><code class="language-mermaid">` and `language-diagram` blocks automatically. Unsupported Mermaid syntax fails closed and stays untouched.
-* **8 Built-in Layout Engines:** Flowchart/Graph, Sequence Diagram, Pipeline Flow, Feedback Loop, Fan-out, Layered Stack, Timeline, and Architecture Map.
+* **Automatic Code-Block & MerPress Upgrade:** Optionally upgrade `<pre><code class="language-mermaid">`, `language-diagram`, and MerPress (`wp-block-merpress-mermaidjs`) blocks automatically, with a 1-click Classic Mermaid toggle. Malformed or opted-out diagrams fail closed and stay untouched.
+* **24 Built-in Layout Engines:** Flowchart/Graph (LR/RL/TB/TD/BT), Sequence (with alt/opt/loop/par/rect frames), Class, ER, State, Gantt, Pie, XY Chart, Quadrant, Radar, Treemap, Sankey, Venn, Mindmap, GitGraph, User Journey, Kanban, Packet, Block, Timeline, Pipeline Flow, Feedback Loop, Fan-out, Layered Stack, and Architecture Map.
 * **Shadow DOM Isolation:** Zero CSS leakage into or out of your WordPress theme.
 * **Conditional Asset Loading:** Enqueues 0 bytes on pages without diagrams.
 * **Theme & Frame Controls:** Choose Light, Dark, or Auto (live `MutationObserver` + OS preference), 4 accent presets (`amber`, `indigo`, `teal`, `rose`), and 3 frame styles (`card`, `minimal`, `none`).
@@ -48,11 +48,11 @@ Run `npm install && npm run build` in the plugin repository to rebuild both `ass
 
 = Does this plugin load scripts from external CDNs? =
 
-No. The entire rendering engine (~80 KB minified) is bundled locally inside the plugin and makes zero external network requests.
+No. The entire rendering engine (~45 KB gzipped) is bundled locally inside the plugin and makes zero external network requests.
 
-= What happens if I write unsupported Mermaid syntax (such as Gantt or ER diagrams)? =
+= What happens if I write malformed or opted-out Mermaid syntax? =
 
-The plugin fails closed. When auto-upgrading code blocks or pre-rendered Mermaid SVGs, unsupported Mermaid syntax is left completely untouched so nothing breaks.
+The plugin fails closed. When auto-upgrading code blocks or MerPress diagrams, opted-out (`%% diagram: off`) or malformed Mermaid syntax is left completely untouched so nothing breaks.
 
 = Does it add a "Powered by" link to my site? =
 
@@ -69,6 +69,12 @@ Yes. Return `true` from the `praisonai_diagram_should_enqueue` filter to load as
 3. Settings page for default theme, accent, frame style, and code-block auto-upgrade.
 
 == Changelog ==
+
+= 1.1.0 =
+* Upgraded bundled `aidiagram-js` engine to v0.2.0 with full support for all 24 Mermaid diagram types (adding Class, ER, State, Gantt, Pie, XY Chart, Quadrant, Radar, Treemap, Sankey, Venn, Mindmap, Timeline, GitGraph, User Journey, Kanban, Packet, Block, Architecture, C4, Requirement, and ZenUML).
+* Upgraded Flowchart engine to support `BT` and `RL` directions, up to 28 nodes, nested subgraphs, `linkStyle`, `click` hrefs, and apostrophes/ampersands inside node labels.
+* Upgraded Sequence engine to support up to 10 actors and `alt`/`else`/`opt`/`loop`/`par`/`critical`/`break`/`rect` frames.
+* Added progressive upgrade for MerPress (`wp-block-merpress-mermaidjs`) blocks with a 1-click Classic Mermaid toggle.
 
 = 1.0.0 =
 * Initial release with native Gutenberg block (`praisonai/diagram`), `[praisonai_diagram]` / `[aidiagram]` shortcode, automatic code-block upgrade, Settings page, and self-hosted `aidiagram-js` engine.

@@ -5,7 +5,7 @@ Tags: mermaid, diagram, flowchart, sequence-diagram, block
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -69,6 +69,9 @@ Yes. Return `true` from the `praisonai_diagram_should_enqueue` filter to load as
 3. Settings page for default theme, accent, frame style, and code-block auto-upgrade.
 
 == Changelog ==
+
+= 1.1.1 =
+* Fixed real-world Mermaid edge cases: multiline labels, dotted inline arrows (`-.label.->`, `-.label.-`), double-dash pipes (`--|label|-->`), edge-less grouped subgraphs, concentric nested stacks, Mermaid v11 `@{}` shapes, sequence participants named `Loop` / with spaces / `classDef` / `<<->>`, keyed radar curves, v11 ER cardinality words, quoted requirements, and ZenUML return calls.
 
 = 1.1.0 =
 * Upgraded bundled `aidiagram-js` engine to v0.2.0 with full support for all 24 Mermaid diagram types (adding Class, ER, State, Gantt, Pie, XY Chart, Quadrant, Radar, Treemap, Sankey, Venn, Mindmap, Timeline, GitGraph, User Journey, Kanban, Packet, Block, Architecture, C4, Requirement, and ZenUML).

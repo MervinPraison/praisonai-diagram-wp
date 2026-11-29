@@ -5,7 +5,7 @@ Tags: mermaid, diagram, flowchart, sequence-diagram, block
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -69,6 +69,10 @@ Yes. Return `true` from the `praisonai_diagram_should_enqueue` filter to load as
 3. Settings page for default theme, accent, frame style, and code-block auto-upgrade.
 
 == Changelog ==
+
+= 1.1.2 =
+* Fixed animation flow direction bugs across `.back` dashed edges, right-to-left sequence messages, `map` right connectors, and Blink/Chromium dynamic Shadow DOM `<animateMotion>` packet starts.
+* Added full YAML & Mermaid arrow/direction parity: `LR`/`RL`/`TB`/`TD`/`BT` on `flow`, `arrow: forward|reverse|both|none`, `animate`, reverse Mermaid arrows (`<--`, `<---`, `<-.-`, `<==`, `<<-`, `<<--`), and bidirectional/undirected handling across all directional layouts.
 
 = 1.1.1 =
 * Fixed real-world Mermaid edge cases: multiline labels, dotted inline arrows (`-.label.->`, `-.label.-`), double-dash pipes (`--|label|-->`), edge-less grouped subgraphs, concentric nested stacks, Mermaid v11 `@{}` shapes, sequence participants named `Loop` / with spaces / `classDef` / `<<->>`, keyed radar curves, v11 ER cardinality words, quoted requirements, and ZenUML return calls.

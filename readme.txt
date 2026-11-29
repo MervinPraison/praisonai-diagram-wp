@@ -5,7 +5,7 @@ Tags: mermaid, diagram, flowchart, sequence-diagram, block
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -69,6 +69,11 @@ Yes. Return `true` from the `praisonai_diagram_should_enqueue` filter to load as
 3. Settings page for default theme, accent, frame style, and code-block auto-upgrade.
 
 == Changelog ==
+
+= 1.1.3 =
+* Upgraded bundled `aidiagram-js` engine to v0.2.1 with a recursive compound-subgraph layout engine eliminating overlapping sibling subgraphs across complex flowcharts.
+* Added native subgraph-ID edge endpoints (`Input --> AgentTeam --> Output`, forward-ref `Start --> Agent1`, subgraph-to-subgraph edges) so Mermaid subgraphs no longer spawn phantom duplicate nodes.
+* Added per-subgraph `direction TB|LR|RL|BT` support (plus Mermaid's default-TB rule for isolated subgraphs), nested subgraph containment, transparent subgraphs (`classDef transparent fill:none,stroke:none`), Mermaid node shapes (`([pill])`, `{diamond}`, `[(cylinder)]`, `((circle))`), and clean parallel opposite-direction return-edge routing.
 
 = 1.1.2 =
 * Fixed animation flow direction bugs across `.back` dashed edges, right-to-left sequence messages, `map` right connectors, and Blink/Chromium dynamic Shadow DOM `<animateMotion>` packet starts.

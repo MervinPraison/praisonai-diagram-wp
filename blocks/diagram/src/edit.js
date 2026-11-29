@@ -64,36 +64,59 @@ export default function Edit( { attributes, setAttributes } ) {
 	useEffect( () => {
 		const host = previewRef.current;
 		if ( ! host ) {
-			return;
-		}
-		const api = window.PraisonaiDiagram;
-		const trimmed = ( source || '' ).trim();
-		if ( ! trimmed ) {
-			host.innerHTML = '';
-			setParseError( '' );
-			return;
+			return undefined;
 		}
 
-		if ( api && typeof api.parseVisualSpec === 'function' ) {
-			const res = api.parseVisualSpec( trimmed );
-			if ( ! res || ! res.ok ) {
-				setParseError( ( res && res.error ) || __( 'Unable to parse diagram specification.', 'praisonai-diagram' ) );
+		const doc = host.ownerDocument || document;
+		const win = doc.defaultView || window;
+		let cancelled = false;
+
+		const renderPreview = () => {
+			if ( cancelled || ! previewRef.current ) {
 				return;
 			}
-		}
-		setParseError( '' );
+			const api = win.PraisonaiDiagram || window.PraisonaiDiagram;
+			const trimmed = ( source || '' ).trim();
+			if ( ! trimmed ) {
+				host.innerHTML = '';
+				setParseError( '' );
+				return;
+			}
 
-		let el = host.querySelector( 'praisonai-diagram' );
-		if ( ! el ) {
-			el = document.createElement( 'praisonai-diagram' );
-			host.innerHTML = '';
-			host.appendChild( el );
+			if ( api && typeof api.parseVisualSpec === 'function' ) {
+				const res = api.parseVisualSpec( trimmed );
+				if ( ! res || ! res.ok ) {
+					setParseError(
+						( res && res.error ) ||
+							__( 'Unable to parse diagram specification.', 'praisonai-diagram' )
+					);
+					return;
+				}
+			}
+			setParseError( '' );
+
+			let el = host.querySelector( 'praisonai-diagram' );
+			if ( ! el ) {
+				el = doc.createElement( 'praisonai-diagram' );
+				host.innerHTML = '';
+				host.appendChild( el );
+			}
+			el.setAttribute( 'theme', effectiveTheme );
+			el.setAttribute( 'accent', effectiveAccent );
+			el.setAttribute( 'frame', effectiveFrame );
+			el.setAttribute( 'attribution', effectiveAttribution );
+			el.spec = trimmed;
+		};
+
+		if ( win.customElements && ! win.customElements.get( 'praisonai-diagram' ) ) {
+			win.customElements.whenDefined( 'praisonai-diagram' ).then( renderPreview );
+		} else {
+			renderPreview();
 		}
-		el.setAttribute( 'theme', effectiveTheme );
-		el.setAttribute( 'accent', effectiveAccent );
-		el.setAttribute( 'frame', effectiveFrame );
-		el.setAttribute( 'attribution', effectiveAttribution );
-		el.spec = trimmed;
+
+		return () => {
+			cancelled = true;
+		};
 	}, [ source, effectiveTheme, effectiveAccent, effectiveFrame, effectiveAttribution, mode ] );
 
 	return (

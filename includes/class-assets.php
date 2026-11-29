@@ -30,6 +30,7 @@ class PraisonAI_Diagram_Assets {
 		add_action( 'init', array( __CLASS__, 'register_assets' ) );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'maybe_enqueue_frontend' ), 20 );
 		add_action( 'enqueue_block_editor_assets', array( __CLASS__, 'enqueue_editor_engine' ) );
+		add_action( 'enqueue_block_assets', array( __CLASS__, 'enqueue_editor_iframe_engine' ) );
 		add_filter( 'no_texturize_tags', array( __CLASS__, 'exclude_from_texturize' ) );
 	}
 
@@ -100,7 +101,7 @@ class PraisonAI_Diagram_Assets {
 	}
 
 	/**
-	 * Enqueue the engine in the Block Editor so live previews work inside Gutenberg.
+	 * Enqueue the engine in the Block Editor parent window so live previews work.
 	 *
 	 * @return void
 	 */
@@ -111,6 +112,18 @@ class PraisonAI_Diagram_Assets {
 			'window.praisonaiDiagramConfig = ' . wp_json_encode( self::get_js_config() ) . ';',
 			'before'
 		);
+	}
+
+	/**
+	 * Also enqueue the engine inside the WordPress 6.3+ block editor iframe canvas.
+	 *
+	 * @return void
+	 */
+	public static function enqueue_editor_iframe_engine() {
+		if ( ! is_admin() ) {
+			return;
+		}
+		wp_enqueue_script( 'praisonai-diagram-engine' );
 	}
 
 	/**

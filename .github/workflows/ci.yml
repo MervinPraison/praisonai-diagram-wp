@@ -17,17 +17,20 @@ jobs:
         with:
           php-version: '8.3'
 
-      - name: PHP Syntax Check
-        run: find . -maxdepth 3 -name '*.php' -not -path './node_modules/*' -exec php -l {} +
+      - name: PHP Syntax Check & Unit Tests
+        run: |
+          find . -maxdepth 3 -name '*.php' -not -path './node_modules/*' -exec php -l {} +
+          php tests/test-php.php
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '22'
 
-      - name: Install and build block
+      - name: Install, build block, and test bundle
         run: |
           npm install --no-audit --no-fund
           npm run build:block
           node --check assets/js/aidiagram.min.js
           node --check assets/js/wp-diagram.js
+          node tests/test-bundle.mjs

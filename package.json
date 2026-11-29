@@ -7,7 +7,10 @@
   "scripts": {
     "build:block": "wp-scripts build --webpack-src-dir=blocks/diagram/src --output-path=blocks/diagram/build",
     "build:engine": "node scripts/build-engine.mjs",
-    "build": "npm run build:engine && npm run build:block"
+    "build": "npm run build:engine && npm run build:block",
+    "test:js": "node tests/test-bundle.mjs",
+    "test:php": "php tests/test-php.php",
+    "test": "npm run test:php && npm run test:js"
   },
   "devDependencies": {
     "@wordpress/scripts": "^30.0.0",

@@ -5,7 +5,7 @@ Tags: mermaid, diagram, flowchart, sequence-diagram, block
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -69,6 +69,9 @@ Yes. Return `true` from the `praisonai_diagram_should_enqueue` filter to load as
 3. Settings page for default theme, accent, frame style, and code-block auto-upgrade.
 
 == Changelog ==
+
+= 1.1.5 =
+* Upgraded bundled `aidiagram-js` engine to v0.2.3: unescapes Mermaid Markdown backslash punctuation escapes (`1\. Embed` → `1. Embed`, `\"`, `\(`, `\)`, `\\`) in node, edge, and subgraph labels.
 
 = 1.1.4 =
 * Upgraded bundled `aidiagram-js` engine to v0.2.2 with Mermaid-style bowed curves for paired opposite-direction labeled edges (e.g. `User ⇄ Messaging App ⇄ Your Bot ⇄ AI Agent`), label-aware spacing, and a cubic-Bezier collision-free edge-label placement resolver.

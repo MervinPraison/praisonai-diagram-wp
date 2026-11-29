@@ -3,7 +3,7 @@
  * Plugin Name:       PraisonAI Diagram
  * Plugin URI:        https://diagram.praison.ai
  * Description:       Interactive, self-hosted animated diagrams for WordPress. Turn all 24 Mermaid diagram types and YAML specs into interactive walkthroughs via Gutenberg block, shortcode, or automatic code-block upgrade.
- * Version:           1.1.4
+ * Version:           1.1.5
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Mervin Praison
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PRAISONAI_DIAGRAM_VERSION', '1.1.4' );
+define( 'PRAISONAI_DIAGRAM_VERSION', '1.1.5' );
 define( 'PRAISONAI_DIAGRAM_FILE', __FILE__ );
 define( 'PRAISONAI_DIAGRAM_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PRAISONAI_DIAGRAM_URL', plugin_dir_url( __FILE__ ) );

@@ -27,7 +27,7 @@ jobs:
 
       - name: Install and build block
         run: |
-          npm ci
+          npm install --no-audit --no-fund
           npm run build:block
           node --check assets/js/aidiagram.min.js
           node --check assets/js/wp-diagram.js

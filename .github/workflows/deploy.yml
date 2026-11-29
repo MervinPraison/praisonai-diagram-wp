@@ -26,10 +26,11 @@ jobs:
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Sync version to readme.txt
-        run: sed -i "s/^Stable tag:.*/Stable tag: ${{ steps.version.outputs.version }}/" readme.txt
+        run: |
+          sed -i "s/^Stable tag:.*/Stable tag: ${{ steps.version.outputs.version }}/" readme.txt
 
       - name: Deploy to WordPress.org
-        if: ${{ !inputs.dry_run }}
+        if: github.event_name == 'push' || !inputs.dry_run
         id: deploy
         uses: 10up/action-wordpress-plugin-deploy@stable
         with:
@@ -41,7 +42,7 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
 
       - name: Upload plugin ZIP artifact
-        if: ${{ !inputs.dry_run }}
+        if: github.event_name == 'push' || !inputs.dry_run
         uses: actions/upload-artifact@v4
         with:
           name: praisonai-diagram-${{ steps.version.outputs.version }}

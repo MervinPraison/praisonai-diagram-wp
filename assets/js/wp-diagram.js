@@ -145,6 +145,10 @@
 			wrap.appendChild(el);
 
 			if (merPre) {
+				// Prevent MerPress's deferred mermaid.run() from measuring a display:none node (avoids NaN bbox errors).
+				merPre.classList.remove('mermaid');
+				merPre.dataset.praisonaiMermaid = '1';
+
 				var toggleBar = document.createElement('div');
 				toggleBar.className = 'praisonai-diagram-mode';
 				var btn = document.createElement('button');
@@ -160,11 +164,14 @@
 						showingClassic ? 'Switch to interactive PraisonAI Diagram' : 'Switch to classic Mermaid diagram'
 					);
 					if (showingClassic && window.mermaid && typeof window.mermaid.run === 'function' && !merPre.querySelector('svg')) {
-						try {
-							window.mermaid.run({ nodes: [merPre] });
-						} catch (e) {
-							// Ignore Mermaid re-run errors if already processed.
-						}
+						merPre.classList.add('mermaid');
+						window.requestAnimationFrame(function () {
+							try {
+								window.mermaid.run({ nodes: [merPre] });
+							} catch (e) {
+								// Ignore Mermaid re-run errors if already processed.
+							}
+						});
 					}
 				});
 				toggleBar.appendChild(btn);

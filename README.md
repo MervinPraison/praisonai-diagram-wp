@@ -1,6 +1,6 @@
 # PraisonAI Diagram for WordPress
 
-Interactive, self-hosted (~80 KB, zero-CDN) animated diagrams for WordPress powered by [`aidiagram-js`](https://github.com/MervinPraison/praisonai-diagram).
+Interactive, self-hosted (zero-CDN) animated diagrams for WordPress powered by [`aidiagram-js`](https://github.com/MervinPraison/PraisonAI-Diagram) — supporting all **24 official Mermaid diagram types**, recursive compound subgraphs, YAML frontmatter, HTML & Mermaid `#`-entities, and 24 native YAML/JSON layouts.
 
 ## Features
 

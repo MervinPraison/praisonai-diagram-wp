@@ -32,17 +32,16 @@ class PraisonAI_Diagram_Assets {
 		add_action( 'enqueue_block_editor_assets', array( __CLASS__, 'enqueue_editor_engine' ) );
 		add_action( 'enqueue_block_assets', array( __CLASS__, 'enqueue_editor_iframe_engine' ) );
 		add_filter( 'no_texturize_tags', array( __CLASS__, 'exclude_from_texturize' ) );
-		add_filter( 'render_block_merpress/mermaidjs', array( __CLASS__, 'preserve_merpress_source' ), 10, 2 );
+		add_filter( 'render_block_merpress/mermaidjs', array( __CLASS__, 'preserve_merpress_source' ), 10, 1 );
 	}
 
 	/**
 	 * Preserve raw Mermaid source inside MerPress blocks before Mermaid.js replaces <pre class="mermaid"> with an SVG.
 	 *
-	 * @param string               $block_content Rendered block HTML.
-	 * @param array<string, mixed> $block         Parsed block array.
+	 * @param string $block_content Rendered block HTML.
 	 * @return string
 	 */
-	public static function preserve_merpress_source( $block_content, $block = array() ) {
+	public static function preserve_merpress_source( $block_content ) {
 		if ( is_admin() || ! (bool) PraisonAI_Diagram_Settings::get( 'auto_upgrade' ) ) {
 			return $block_content;
 		}

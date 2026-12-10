@@ -370,10 +370,7 @@ class PraisonAI_Diagram_Settings {
 			<h2><?php echo esc_html__( 'Quick Usage', 'praisonai-diagram' ); ?></h2>
 			<p><?php echo esc_html__( '1. Block Editor: Insert the "PraisonAI Diagram" block to write Mermaid or YAML diagrams with live interactive preview.', 'praisonai-diagram' ); ?></p>
 			<p><?php echo esc_html__( '2. Shortcode:', 'praisonai-diagram' ); ?></p>
-			<pre><code>[praisonai_diagram theme="auto" accent="amber" frame="card"]
-flowchart LR
-  A[Author] --&gt; B[WordPress] --&gt; C[Interactive Diagram]
-[/praisonai_diagram]</code></pre>
+			<pre><code><?php echo esc_html( "[praisonai_diagram theme=\"auto\" accent=\"amber\" frame=\"card\"]\nflowchart LR\n  A[Author] --> B[WordPress] --> C[Interactive Diagram]\n[/praisonai_diagram]" ); ?></code></pre>
 			<p><?php echo esc_html__( '3. Code Block Auto-Upgrade: Add the CSS class "language-mermaid" or "language-diagram" to any Core Code block (or use Markdown code fences with PraisonAI Git Posts).', 'praisonai-diagram' ); ?></p>
 		</div>
 		<?php

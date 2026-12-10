@@ -3,9 +3,9 @@ Contributors: mervinpraison
 Donate link: https://mer.vin/
 Tags: mermaid, diagram, flowchart, sequence-diagram, block
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.7
+Stable tag: 1.1.8
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -70,6 +70,10 @@ Yes. Return `true` from the `praisonai_diagram_should_enqueue` filter to load as
 
 == Changelog ==
 
+= 1.1.8 =
+* Tested and verified full compatibility with WordPress 7.2 and PHP 7.4–8.5.
+* Hardened WordPress.org packaging (`.distignore` parity), CI/CD pipelines, and static analysis cleanliness (0 Plugin Check errors/warnings).
+
 = 1.1.7 =
 * Upgraded bundled PraisonAI Diagram runtime to v0.2.5: routes forward blocked TB skip-edges (e.g. Smart Strategy Flow decision branches) along clean nested zero-crossing outer lanes and expands subgraph box width to fit uppercase header titles without overflow.
 
@@ -104,6 +108,9 @@ Yes. Return `true` from the `praisonai_diagram_should_enqueue` filter to load as
 * Initial release with native Gutenberg block (`praisonai/diagram`), `[praisonai_diagram]` / `[aidiagram]` shortcode, automatic code-block upgrade, Settings page, and self-hosted `aidiagram-js` engine.
 
 == Upgrade Notice ==
+
+= 1.1.8 =
+WordPress 7.2 compatibility, cleaner packaging, and release workflow hardening.
 
 = 1.0.0 =
 Initial release of PraisonAI Diagram.

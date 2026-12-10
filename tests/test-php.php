@@ -124,10 +124,10 @@ assert_true( in_array( 'praisonai_diagram', $tags, true ) && in_array( 'aidiagra
 
 // 7. MerPress block filter preserves raw Mermaid source in hidden pre before Mermaid.js runs.
 $mer_in  = '<div class="wp-block-merpress-mermaidjs"><pre class="mermaid">graph TD' . "\n" . '  A[One] --&gt; B[Two]</pre></div>';
-$mer_out = PraisonAI_Diagram_Assets::preserve_merpress_source( $mer_in, array() );
+$mer_out = PraisonAI_Diagram_Assets::preserve_merpress_source( $mer_in );
 assert_true( false !== strpos( $mer_out, '<pre class="praisonai-diagram-src" hidden>' ), 'MerPress filter injects hidden source pre' );
 assert_true( false !== strpos( $mer_out, 'A[One] --&gt; B[Two]' ), 'MerPress filter preserves escaped Mermaid source' );
 // Idempotent second call
-assert_true( $mer_out === PraisonAI_Diagram_Assets::preserve_merpress_source( $mer_out, array() ), 'MerPress filter is idempotent' );
+assert_true( $mer_out === PraisonAI_Diagram_Assets::preserve_merpress_source( $mer_out ), 'MerPress filter is idempotent' );
 
 echo "PHP unit tests passed ({$passed} assertions)\n";

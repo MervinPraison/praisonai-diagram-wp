@@ -53,7 +53,7 @@ class PraisonAI_Diagram_Renderer {
 		}
 
 		$attribution = (bool) $defaults['attribution'];
-		if ( isset( $args['attribution'] ) && '' !== $args['attribution'] && null !== $args['attribution'] ) {
+		if ( isset( $args['attribution'] ) && '' !== $args['attribution'] ) {
 			$attr_raw = strtolower( trim( (string) $args['attribution'] ) );
 			if ( in_array( $attr_raw, array( 'true', '1', 'yes', 'on' ), true ) ) {
 				$attribution = true;
